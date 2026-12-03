@@ -34,9 +34,9 @@ ShowUpAval() {
 }
 
 UpCl() {
-    paru -Syu
-    paru -Sc
-    sudo pacman -Rns $(pacman -Qdtq)
+    paru -Syu --noconfirm
+    paru -Sc --noconfirm 2>/dev/null
+    sudo pacman -Rns $(pacman -Qdtq) --noconfirm 2>/dev/null
     pkill -SIGRTMIN+9 waybar
 }
 
