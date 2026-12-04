@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-if [[ -r $HOME/Documents/bashcolors_utils.sh ]]; then
+if [[ -r "$HOME/Documents/bashcolors_utils.sh" ]]; then
     source "$HOME/Documents/bashcolors_utils.sh"
 else
     exit 1
@@ -13,7 +13,7 @@ sbright() {
         return 1
     }
 
-    ddcutil --bus=4 setvcp 10 $1
+    ddcutil --bus=4 setvcp 10 "$1"
     cmdstatus=$?
 
     exec 9>&-
@@ -28,16 +28,16 @@ sbright() {
 printf "\n\t\t${teal}󰜴 ${sapphire}Set Brightness ${cyan} ${sapphire}HDMI-A-2 ${teal}󰜱\n\n\n"
 
 printf "\t${magenta}󰳲 󰬹  󰬾󰬹 󰮷\n${white}"
-read -n 2 -p "ㅤ⋙ㅤ" bright
+read -r -n 2 -p "ㅤ⋙ㅤ" bright
 
 echo
 
-if [[ -z $bright ]] || [[ ! $bright =~ ^[0-9]+$ ]]; then
+if [[ -z "$bright" ]] || [[ ! "$bright" =~ ^[0-9]+$ ]]; then
     printf "${pink}󰟿 Invalid input!"
     sleep 1
     exit 1
 elif ((bright >= 50)); then
     sbright 50
 else
-    sbright $bright
+    sbright "$bright"
 fi
