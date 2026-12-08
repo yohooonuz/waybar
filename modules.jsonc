@@ -68,7 +68,7 @@
 
   "custom/mpris_scroll_hdmi": {
     "tooltip-format": "<span color='#fab387'>󰎇</span> <span color='#b4befe' size='9984'> Song Title</span>",
-    "format": "󰎇 <span color='#b4befe' size='9984'>{}</span>",
+    "format": " <span color='#b4befe' size='9984'>{}</span>",
     "exec": "zscroll --length 24 --delay 1 --update-check true --update-interval 3 \"$HOME/.config/waybar/scripts/music_info.sh\"",
     "on-click-right": "playerctl play-pause",
     "on-click": "$HOME/.config/waybar/scripts/ytm.sh",
@@ -84,76 +84,73 @@
 
   "clock": {
     "tooltip-format": "<span color='#94e2d5'>󰃰</span> <span color='#b4befe' size='9984'>Date &amp; Time</span>",
-    "format": " <span color='#b4befe' size='9984'>{0:%a, %b %d}</span>   <span color='#94e2d5'>󱑍 </span><span color='#b4befe' size='9984'>{0:%I:%M %p}</span>",
+    "format": " <span color='#b4befe' size='9984'>{0:%a, %b %d}</span>   <span color='#94e2d5'> </span><span color='#b4befe' size='9984'>{0:%I:%M %p}</span>",
   },
 
   "backlight": {
     "device": "intel_backlight",
-    "tooltip-format": "<span color='#f5c2e7'>{icon}</span> <span color='#b4befe' size='9984'>{percent}%</span>",
+    "tooltip-format": "<span color='#f5c2e7'>󰳲</span> <span color='#b4befe' size='9984'>{percent}%</span>",
     "format": "{icon}",
-    "format-icons": ["󰃚", "󰃛", "󰃜", "󰃝", "󰃞", "󰃟", "󰃠"],
+    "format-icons": ["󰃛", "󰃜", "󰃝", "󰃞", "󰃟", "󰃠"],
     "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e $HOME/.config/waybar/scripts/setbright.sh",
     "on-scroll-up": "brightnessctl set +1%",
     "on-scroll-down": "brightnessctl -n set 1%-",
   },
 
   "custom/IP": {
-    "tooltip-format": "<span color='#f2cdcd'>󰩠</span> <span color='#b4befe' size='9984'>{}</span>",
+    "tooltip-format": "<span color='#f2cdcd'>󰲐</span> <span color='#b4befe' size='9984'>{}</span>",
     "format": "󰩠",
     "exec": "$HOME/.config/waybar/scripts/get_ip.sh pl",
     "interval": 300,
   },
 
   "custom/ddc": {
-    "tooltip-format": "<span color='#f5c2e7'>{icon}</span> <span color='#b4befe' size='9984'>{percentage}%</span>",
+    "tooltip-format": "<span color='#f5c2e7'>󰳲</span> <span color='#b4befe' size='9984'>{percentage}%</span>",
     "exec": "$HOME/.config/waybar/scripts/ddc.sh",
     "return-type": "json",
     "interval": "once",
     "signal": 8,
     "format": "{icon}",
-    "format-icons": ["󰃚", "󰃝", "󰃞", "󰃟", "󰃠", null, null, null, null],
+    "format-icons": ["󰃜", "󰃝", "󰃞", "󰃟", "󰃠", null, null, null, null],
     "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e $HOME/.config/waybar/scripts/setbrightEX.sh",
     "on-click-right": "pkill -SIGRTMIN+8 waybar",
-    //"on-scroll-up": "$HOME/.config/waybar/scripts/setbrightEXscroll.sh up",
-    //"on-scroll-down": "$HOME/.config/waybar/scripts/setbrightEXscroll.sh down",
   },
 
   "pulseaudio": {
-    "tooltip-format": "<span color='#f5c2e7'>{icon}</span> <span color='#b4befe' size='9984'>{volume}%</span>",
-    "format-bluetooth": "󰜟",
-    "format-muted": "󰸈",
+    "tooltip-format": "<span color='#f5c2e7'></span> <span color='#b4befe' size='9984'>{volume}%</span>",
+    "format-bluetooth": "󰂰",
+    "format-muted": "",
     "format": "{icon}",
-    "format-icons": ["󰕿", "󰖀", "󰕾", "󰜟"],
+    "format-icons": ["", "", "󰕾", ""],
     "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e $HOME/.config/waybar/scripts/setvol.sh",
     "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 1%+",
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
   },
 
   "bluetooth": {
-    "tooltip-format": "<span color='#89dceb'>{icon}</span> <span color='#b4befe' size='9984'>{device_alias}</span>",
-    "format": "󰂲",
+    "tooltip-format": "<span color='#89dceb'></span> <span color='#b4befe' size='9984'>{device_alias}</span>",
+    "format": "󰂯",
     "format-connected": "󰂱",
     "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e bluetui",
-    "format-icons": ["󰂱", "󰂲"],
   },
 
   "network": {
-    "tooltip-format": "<span color='#89dceb'>{icon}</span> <span color='#b4befe' size='9984'>{essid}</span>",
+    "tooltip-format": "<span color='#89dceb'>󰛳</span> <span color='#b4befe' size='9984'>{essid}</span>",
     "format-wifi": "{icon}",
-    "format-disconnected": "󰤮",
-    "format-linked": "󰤫",
-    "format-icons": ["󰤮", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "format-disconnected": "",
+    "format-linked": "",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
     "signal-threshold-icons": true,
     "on-click": "kitty --class=kitty-popup -o confirm_os_window_close=0 -o 'map esc close_os_window' -e impala",
   },
 
   "power-profiles-daemon": {
     "format": "{icon}",
-    "tooltip-format": "<span color='#89b4fa'>{icon}</span> <span color='#b4befe' size='9984'>{profile}</span>",
+    "tooltip-format": "<span color='#a6e3a1'>{icon}</span> <span color='#b4befe' size='9984'>{profile}</span>",
     "format-icons": {
       "performance": "󱠇",
-      "balanced": "󱟜",
-      "power-saver": "󱤅",
+      "balanced": "󰓏",
+      "power-saver": "󱠆",
     },
   },
 
@@ -166,10 +163,12 @@
     "bat": "BAT0",
     "adapter": "ADP1",
     "format": "{icon} <span color='#b4befe' size='9984'>{capacity}%</span>",
-    "format-charging": "<span color='#a6e3a1'>󰂊</span> <span color='#b4befe' size='9984'>{capacity}%</span>",
-    "format-plugged": "<span color='#cba6f7' size='14pt'>󱤁</span> <span color='#b4befe' size='9984'> {capacity}%</span>",
+    "format-charging": "<span color='#a6e3a1'>󱤄</span> <span color='#b4befe' size='9984'>{capacity}%</span>",
+    "format-plugged": "<span color='#cba6f7' size='14pt'>󱤂</span> <span color='#b4befe' size='9984'> {capacity}%</span>",
     "full-at-plugged": true,
-    "format-icons": ["󰂎", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹"],
+    "full-at": 80,
+    //"format-icons": ["󰂎", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹"],
+    "format-icons": ["󱊡", "󱊢", "󱊣"],
   },
 
   "custom/onf": {

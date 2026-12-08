@@ -183,10 +183,10 @@ window#waybar {
   color: @red;
 }
 #power-profiles-daemon.balanced {
-  color: @blue;
+  color: @green;
 }
 #power-profiles-daemon.power-saver {
-  color: @green;
+  color: @blue;
 }
 
 #custom-pacupcl {
