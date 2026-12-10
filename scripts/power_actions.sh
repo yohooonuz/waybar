@@ -42,15 +42,16 @@ case "$option" in
     ;;
 2)
     countdown " ReLogin"
-    hyprctl dispatch "hl.dsp.exit()"
+    hyprshutdown
+    #hyprctl dispatch "hl.dsp.exit()"
     ;;
 3)
     countdown " ReBoot"
-    systemctl reboot
+    hyprshutdown -p "systemctl reboot"
     ;;
 4)
     countdown " PowerOff"
-    systemctl poweroff
+    hyprshutdown -p "systemctl poweroff"
     ;;
 *)
     exit 0

@@ -68,7 +68,7 @@
   },
 
   "custom/mpris_scroll_hdmi": {
-    "tooltip-format": "<span color='#f9e2af'>󰎇</span> <span color='#b4befe' size='9984'> Song Title</span>",
+    "tooltip-format": "<span color='#f9e2af'>󰎇</span> <span color='#b4befe' size='9984'> Media Title</span>",
     "format": " <span color='#b4befe' size='9984'>{}</span>",
     "exec": "zscroll --length 24 --delay 1 --update-check true --update-interval 3 \"$HOME/.config/waybar/scripts/music_info.sh\"",
     "on-click-right": "playerctl play-pause",
